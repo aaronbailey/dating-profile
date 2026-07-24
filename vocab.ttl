@@ -1,0 +1,285 @@
+@prefix dating: <https://w3id.org/dating-profile#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Dating Profile Vocabulary
+#
+# This file is the machine-readable source of truth for the vocabulary: every
+# property, its domain and range, and its controlled values. SPEC.md is the
+# prose rendering of this file, and test/validate.mjs checks that the two agree.
+
+<https://w3id.org/dating-profile#> a owl:Ontology ;
+    dcterms:title "Dating Profile Vocabulary" ;
+    dcterms:description "An open vocabulary for publishing machine-readable dating profiles on independent websites." ;
+    owl:versionInfo "0.2.0" ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    rdfs:seeAlso <https://github.com/aaronbailey/dating-profile> .
+
+#################################################################
+# Annotation properties used by this vocabulary
+#################################################################
+
+dating:permittedValue a owl:AnnotationProperty ;
+    rdfs:label "permittedValue" ;
+    rdfs:comment "A controlled value for the annotated property." .
+
+dating:closedValues a owl:AnnotationProperty ;
+    rdfs:label "closedValues" ;
+    rdfs:comment "True if dating:permittedValue is exhaustive. False means the listed values are recommended and free text is also valid." .
+
+#################################################################
+# Classes
+#################################################################
+
+dating:DatingProfile a rdfs:Class ;
+    rdfs:label "DatingProfile" ;
+    rdfs:comment "A dating profile page. Declared alongside schema:ProfilePage, with schema:mainEntity pointing at the schema:Person being profiled." ;
+    rdfs:seeAlso schema:ProfilePage .
+
+dating:PartnerPreferences a rdfs:Class ;
+    rdfs:label "PartnerPreferences" ;
+    rdfs:comment "What the person is seeking. The value of dating:seeking." .
+
+dating:Constraint a rdfs:Class ;
+    rdfs:label "Constraint" ;
+    rdfs:comment "A machine-evaluable condition on a candidate profile, naming a property and the values that are required or excluded." .
+
+dating:Pet a rdfs:Class ;
+    rdfs:label "Pet" ;
+    rdfs:comment "An animal living with the person. Use schema:name for the pet's name." .
+
+#################################################################
+# DatingProfile properties
+#################################################################
+
+dating:age a rdf:Property ;
+    rdfs:label "age" ;
+    rdfs:comment "Age in whole years at dating:dateModified. Preferred over schema:birthDate, which is both more identifying and more durable than it needs to be." ;
+    schema:domainIncludes dating:DatingProfile ;
+    schema:rangeIncludes schema:Integer .
+
+dating:genderIdentity a rdf:Property ;
+    rdfs:label "genderIdentity" ;
+    rdfs:comment "The person's gender. On dating:PartnerPreferences, the gender or genders sought. Does not encode transgender status; see dating:transgender." ;
+    schema:domainIncludes dating:DatingProfile, dating:PartnerPreferences ;
+    schema:rangeIncludes schema:Text ;
+    dating:permittedValue "man", "woman", "non-binary", "agender", "genderfluid" ;
+    dating:closedValues false .
+
+dating:transgender a rdf:Property ;
+    rdfs:label "transgender" ;
+    rdfs:comment "Whether the person is transgender. Always optional. Absence carries no meaning and consumers MUST NOT infer cisgender status from it, nor filter on it by default." ;
+    schema:domainIncludes dating:DatingProfile ;
+    schema:rangeIncludes schema:Boolean .
+
+dating:sexualOrientation a rdf:Property ;
+    rdfs:label "sexualOrientation" ;
+    rdfs:comment "The person's sexual orientation. On dating:PartnerPreferences, the orientation or orientations sought." ;
+    schema:domainIncludes dating:DatingProfile, dating:PartnerPreferences ;
+    schema:rangeIncludes schema:Text ;
+    dating:permittedValue "gay", "lesbian", "straight", "bisexual", "pansexual", "asexual", "queer" ;
+    dating:closedValues false .
+
+dating:relationshipStatus a rdf:Property ;
+    rdfs:label "relationshipStatus" ;
+    rdfs:comment "Current relationship status." ;
+    schema:domainIncludes dating:DatingProfile, dating:PartnerPreferences ;
+    schema:rangeIncludes schema:Text ;
+    dating:permittedValue "single", "partnered", "married", "divorced", "widowed", "separated" ;
+    dating:closedValues true .
+
+dating:relationshipIntent a rdf:Property ;
+    rdfs:label "relationshipIntent" ;
+    rdfs:comment "What the person is looking for, on the timeline axis only. Structure is a separate axis; see dating:relationshipStructure." ;
+    schema:domainIncludes dating:DatingProfile, dating:PartnerPreferences ;
+    schema:rangeIncludes schema:Text ;
+    dating:permittedValue "casual", "dating", "long-term", "marriage", "friendship" ;
+    dating:closedValues true .
+
+dating:relationshipStructure a rdf:Property ;
+    rdfs:label "relationshipStructure" ;
+    rdfs:comment "The shape of relationship the person practises or seeks. Split from dating:relationshipIntent in 0.2.0 so that omission is unambiguous." ;
+    schema:domainIncludes dating:DatingProfile, dating:PartnerPreferences ;
+    schema:rangeIncludes schema:Text ;
+    dating:permittedValue "monogamous", "non-monogamous", "polyamorous", "open", "relationship-anarchy", "undecided" ;
+    dating:closedValues true .
+
+dating:hasChildren a rdf:Property ;
+    rdfs:label "hasChildren" ;
+    rdfs:comment "Whether the person has children. Deliberately a boolean rather than schema:children, which would publish data about minors." ;
+    schema:domainIncludes dating:DatingProfile ;
+    schema:rangeIncludes schema:Boolean .
+
+dating:wantsChildren a rdf:Property ;
+    rdfs:label "wantsChildren" ;
+    rdfs:comment "Whether the person wants (more) children." ;
+    schema:domainIncludes dating:DatingProfile ;
+    schema:rangeIncludes schema:Text ;
+    dating:permittedValue "yes", "no", "open", "someday" ;
+    dating:closedValues true .
+
+dating:pets a rdf:Property ;
+    rdfs:label "pets" ;
+    rdfs:comment "Animals living with the person." ;
+    schema:domainIncludes dating:DatingProfile ;
+    schema:rangeIncludes dating:Pet .
+
+dating:species a rdf:Property ;
+    rdfs:label "species" ;
+    rdfs:comment "The kind of animal, in plain language: dog, cat, horse." ;
+    schema:domainIncludes dating:Pet ;
+    schema:rangeIncludes schema:Text .
+
+dating:smoking a rdf:Property ;
+    rdfs:label "smoking" ;
+    rdfs:comment "How often the person smokes." ;
+    schema:domainIncludes dating:DatingProfile ;
+    schema:rangeIncludes schema:Text ;
+    dating:permittedValue "never", "rarely", "socially", "regularly" ;
+    dating:closedValues true .
+
+dating:drinking a rdf:Property ;
+    rdfs:label "drinking" ;
+    rdfs:comment "How often the person drinks alcohol." ;
+    schema:domainIncludes dating:DatingProfile ;
+    schema:rangeIncludes schema:Text ;
+    dating:permittedValue "never", "rarely", "socially", "regularly" ;
+    dating:closedValues true .
+
+dating:drugs a rdf:Property ;
+    rdfs:label "drugs" ;
+    rdfs:comment "How often the person uses recreational drugs." ;
+    schema:domainIncludes dating:DatingProfile ;
+    schema:rangeIncludes schema:Text ;
+    dating:permittedValue "never", "rarely", "socially", "regularly" ;
+    dating:closedValues true .
+
+dating:spirituality a rdf:Property ;
+    rdfs:label "spirituality" ;
+    rdfs:comment "Religious or spiritual identification. Free text; the listed values are common examples, not a taxonomy." ;
+    schema:domainIncludes dating:DatingProfile ;
+    schema:rangeIncludes schema:Text ;
+    dating:permittedValue "spiritual-not-religious", "christian", "jewish", "muslim", "hindu", "buddhist", "agnostic", "atheist", "secular" ;
+    dating:closedValues false .
+
+dating:interests a rdf:Property ;
+    rdfs:label "interests" ;
+    rdfs:comment "Things the person is into. Free text, for humans and for ranking; not a filter." ;
+    schema:domainIncludes dating:DatingProfile ;
+    schema:rangeIncludes schema:Text .
+
+dating:seeking a rdf:Property ;
+    rdfs:label "seeking" ;
+    rdfs:comment "What the person is looking for in a partner." ;
+    schema:domainIncludes dating:DatingProfile ;
+    schema:rangeIncludes dating:PartnerPreferences .
+
+#################################################################
+# PartnerPreferences properties
+#################################################################
+
+dating:ageRange a rdf:Property ;
+    rdfs:label "ageRange" ;
+    rdfs:comment "Acceptable partner age span, as a schema:QuantitativeValue with schema:minValue and schema:maxValue in years." ;
+    schema:domainIncludes dating:PartnerPreferences ;
+    schema:rangeIncludes schema:QuantitativeValue .
+
+dating:strict a rdf:Property ;
+    rdfs:label "strict" ;
+    rdfs:comment "Whether a preference is a hard filter. Applies only to the schema:QuantitativeValue given as dating:ageRange. Defaults to true when omitted." ;
+    schema:domainIncludes schema:QuantitativeValue ;
+    schema:rangeIncludes schema:Boolean .
+
+dating:openToPartnersWithChildren a rdf:Property ;
+    rdfs:label "openToPartnersWithChildren" ;
+    rdfs:comment "Whether the person is open to a partner who has children. Moved onto dating:PartnerPreferences in 0.2.0; it is a preference, not a fact about the person." ;
+    schema:domainIncludes dating:PartnerPreferences ;
+    schema:rangeIncludes schema:Boolean .
+
+dating:location a rdf:Property ;
+    rdfs:label "location" ;
+    rdfs:comment "Where the person is looking. A schema:Place, ideally carrying schema:address or schema:geo so that distance can be computed. Omit entirely to mean anywhere. Plain text is accepted for backward compatibility but is not machine-matchable." ;
+    schema:domainIncludes dating:PartnerPreferences ;
+    schema:rangeIncludes schema:Place, schema:Text .
+
+dating:withinDistance a rdf:Property ;
+    rdfs:label "withinDistance" ;
+    rdfs:comment "Search radius around dating:location, as a schema:QuantitativeValue with a length unitCode such as KMT or SMI." ;
+    schema:domainIncludes dating:PartnerPreferences ;
+    schema:rangeIncludes schema:QuantitativeValue .
+
+dating:openToLongDistance a rdf:Property ;
+    rdfs:label "openToLongDistance" ;
+    rdfs:comment "Whether the person will consider partners outside dating:location and dating:withinDistance." ;
+    schema:domainIncludes dating:PartnerPreferences ;
+    schema:rangeIncludes schema:Boolean .
+
+dating:qualities a rdf:Property ;
+    rdfs:label "qualities" ;
+    rdfs:comment "Traits the person is drawn to. Free text, used for ranking, never as a filter." ;
+    schema:domainIncludes dating:PartnerPreferences ;
+    schema:rangeIncludes schema:Text .
+
+dating:dealbreakers a rdf:Property ;
+    rdfs:label "dealbreakers" ;
+    rdfs:comment "Hard conditions a candidate must satisfy, as dating:Constraint nodes. Plain text entries are accepted for backward compatibility; consumers MUST NOT filter on them and SHOULD surface them to humans only." ;
+    schema:domainIncludes dating:PartnerPreferences ;
+    schema:rangeIncludes dating:Constraint, schema:Text .
+
+#################################################################
+# Constraint properties
+#################################################################
+
+dating:constrainedProperty a rdf:Property ;
+    rdfs:label "constrainedProperty" ;
+    rdfs:comment "The term the constraint applies to, given as a term name from this vocabulary such as smoking or wantsChildren." ;
+    schema:domainIncludes dating:Constraint ;
+    schema:rangeIncludes schema:Text .
+
+dating:requires a rdf:Property ;
+    rdfs:label "requires" ;
+    rdfs:comment "The candidate's value for dating:constrainedProperty must be one of these." ;
+    schema:domainIncludes dating:Constraint ;
+    schema:rangeIncludes schema:Text .
+
+dating:excludes a rdf:Property ;
+    rdfs:label "excludes" ;
+    rdfs:comment "The candidate's value for dating:constrainedProperty must not be any of these." ;
+    schema:domainIncludes dating:Constraint ;
+    schema:rangeIncludes schema:Text .
+
+dating:unknownSatisfies a rdf:Property ;
+    rdfs:label "unknownSatisfies" ;
+    rdfs:comment "Whether a candidate that omits dating:constrainedProperty satisfies the constraint. Defaults to false when omitted." ;
+    schema:domainIncludes dating:Constraint ;
+    schema:rangeIncludes schema:Boolean .
+
+#################################################################
+# Deprecated in 0.2.0
+#
+# These IRIs were published in 0.1.0. They are retained here, and will never be
+# reused for anything else, so that profiles and crawlers built against 0.1.0
+# can still resolve them. Do not use them in new profiles.
+#################################################################
+
+dating:gender a rdf:Property ;
+    rdfs:label "gender" ;
+    rdfs:comment "Deprecated in 0.2.0. The gender sought in a dating:PartnerPreferences block." ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy dating:genderIdentity .
+
+dating:pronouns a rdf:Property ;
+    rdfs:label "pronouns" ;
+    rdfs:comment "Deprecated in 0.2.0. Schema.org added schema:pronouns, which belongs on the schema:Person." ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy schema:pronouns .
+
+dating:contactPoint a rdf:Property ;
+    rdfs:label "contactPoint" ;
+    rdfs:comment "Deprecated in 0.2.0. Duplicated schema:contactPoint, which already models this and belongs on the schema:Person." ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy schema:contactPoint .

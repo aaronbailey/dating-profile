@@ -1,54 +1,67 @@
 {
-    "@context": ["https://schema.org", { "dating": "https://w3id.org/dating-profile#" }],
+    "@context": ["https://schema.org", "https://w3id.org/dating-profile/context.jsonld"],
     "@graph": [
         {
             "@type": "Person",
             "@id": "https://aaronbailey.com/#person",
             "name": "Aaron Bailey",
-            "gender": "Male",
+            "pronouns": "he/him/his",
             "height": { "@type": "QuantitativeValue", "value": 180, "unitCode": "CMT" },
             "weight": { "@type": "QuantitativeValue", "value": 98, "unitCode": "KGM" },
             "homeLocation": [
                 { "@type": "Place", "name": "San José, Costa Rica" },
-                { "@type": "Place", "name": "Playa Bejuco, Puntarenas, Costa Rica" }
+                { "@type": "Place", "name": "Puntarenas Province, Costa Rica" }
             ],
             "knowsLanguage": ["en", "es"],
             "image": [
                 "https://aaronbailey.com/photos/18192303883335093.jpg",
                 "https://aaronbailey.com/photos/18034305272161804.jpg"
-            ]
+            ],
+            "contactPoint": [
+                { "@type": "ContactPoint", "contactType": "email", "email": "aaron@aaronbailey.com" }
+            ],
+            "sameAs": ["https://www.instagram.com/aaronbailey"]
         },
         {
-            "@type": ["ProfilePage", "dating:DatingProfile"],
+            "@type": ["ProfilePage", "DatingProfile"],
             "@id": "https://aaronbailey.com/dating/",
             "url": "https://aaronbailey.com/dating/",
             "mainEntity": { "@id": "https://aaronbailey.com/#person" },
-            "dateModified": "2026-07",
-            "dating:age": 49,
-            "dating:genderIdentity": "cis-male",
-            "dating:pronouns": "he/him/his",
-            "dating:sexualOrientation": "gay",
-            "dating:relationshipStatus": "single",
-            "dating:relationshipIntent": ["long-term", "monogamous"],
-            "dating:hasChildren": false,
-            "dating:wantsChildren": "no",
-            "dating:openToPartnersWithChildren": true,
-            "dating:pets": [{ "dating:species": "dog", "name": "Chase" }],
-            "dating:smoking": "never",
-            "dating:drinking": "rarely",
-            "dating:drugs": "never",
-            "dating:spirituality": "spiritual-not-religious",
-            "dating:interests": ["travel", "art collecting", "breathwork", "hiking", "mid-century design", "drone photography", "bookstores", "restaurants"],
-            "dating:seeking": {
-                "@type": "dating:PartnerPreferences",
-                "dating:gender": "cis-male",
-                "dating:sexualOrientation": "gay",
-                "dating:ageRange": { "@type": "QuantitativeValue", "minValue": 37, "maxValue": 55, "dating:strict": false },
-                "dating:relationshipStatus": "single",
-                "dating:relationshipIntent": ["long-term", "monogamous"],
-                "dating:location": "anywhere",
-                "dating:openToLongDistance": true,
-                "dating:qualities": [
+            "dateModified": "2026-07-24",
+            "age": 49,
+            "genderIdentity": "man",
+            "sexualOrientation": "gay",
+            "relationshipStatus": "single",
+            "relationshipIntent": ["long-term"],
+            "relationshipStructure": ["monogamous"],
+            "hasChildren": false,
+            "wantsChildren": "no",
+            "pets": [{ "@type": "Pet", "species": "dog", "name": "Chase" }],
+            "smoking": "never",
+            "drinking": "rarely",
+            "drugs": "never",
+            "spirituality": "spiritual-not-religious",
+            "interests": [
+                "travel",
+                "art collecting",
+                "breathwork",
+                "hiking",
+                "mid-century design",
+                "drone photography",
+                "bookstores",
+                "restaurants"
+            ],
+            "seeking": {
+                "@type": "PartnerPreferences",
+                "genderIdentity": ["man"],
+                "sexualOrientation": ["gay"],
+                "ageRange": { "@type": "QuantitativeValue", "minValue": 37, "maxValue": 55, "strict": false },
+                "relationshipStatus": ["single"],
+                "relationshipIntent": ["long-term"],
+                "relationshipStructure": ["monogamous"],
+                "openToPartnersWithChildren": true,
+                "openToLongDistance": true,
+                "qualities": [
                     "independent",
                     "self-aware",
                     "driven",
@@ -60,12 +73,25 @@
                     "financially stable",
                     "spiritually integrated"
                 ],
-                "dating:dealbreakers": ["significant financial debt", "excessive drinking", "drug use", "polyamory"]
-            },
-            "dating:contactPoint": [
-                { "@type": "ContactPoint", "contactType": "email", "email": "aaron@aaronbailey.com" },
-                { "@type": "ContactPoint", "contactType": "instagram", "url": "https://www.instagram.com/aaronbailey" }
-            ]
+                "dealbreakers": [
+                    {
+                        "@type": "Constraint",
+                        "constrainedProperty": "relationshipStructure",
+                        "requires": ["monogamous"]
+                    },
+                    {
+                        "@type": "Constraint",
+                        "constrainedProperty": "drugs",
+                        "excludes": ["rarely", "socially", "regularly"]
+                    },
+                    {
+                        "@type": "Constraint",
+                        "constrainedProperty": "drinking",
+                        "excludes": ["regularly"]
+                    },
+                    "significant financial debt"
+                ]
+            }
         }
     ]
 }

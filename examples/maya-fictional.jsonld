@@ -1,48 +1,84 @@
 {
-    "@context": ["https://schema.org", { "dating": "https://w3id.org/dating-profile#" }],
+    "@context": ["https://schema.org", "https://w3id.org/dating-profile/context.jsonld"],
     "@graph": [
         {
             "@type": "Person",
             "@id": "https://maya.example.com/#person",
             "name": "Maya Okafor",
+            "pronouns": "she/her/hers",
             "height": { "@type": "QuantitativeValue", "value": 165, "unitCode": "CMT" },
-            "homeLocation": { "@type": "Place", "name": "Lisbon, Portugal" },
+            "homeLocation": {
+                "@type": "Place",
+                "name": "Lisbon, Portugal",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Lisbon",
+                    "addressCountry": "PT"
+                }
+            },
             "knowsLanguage": ["en", "pt", "fr"],
-            "image": ["https://maya.example.com/photos/profile.jpg"]
+            "image": ["https://maya.example.com/photos/profile.jpg"],
+            "contactPoint": [
+                { "@type": "ContactPoint", "contactType": "email", "email": "maya@maya.example.com" }
+            ]
         },
         {
-            "@type": ["ProfilePage", "dating:DatingProfile"],
+            "@type": ["ProfilePage", "DatingProfile"],
             "@id": "https://maya.example.com/dating/",
             "url": "https://maya.example.com/dating/",
             "mainEntity": { "@id": "https://maya.example.com/#person" },
-            "dateModified": "2026-05",
-            "dating:age": 34,
-            "dating:genderIdentity": "cis-female",
-            "dating:pronouns": "she/her/hers",
-            "dating:sexualOrientation": "straight",
-            "dating:relationshipStatus": "single",
-            "dating:relationshipIntent": ["long-term", "marriage"],
-            "dating:hasChildren": false,
-            "dating:wantsChildren": "someday",
-            "dating:openToPartnersWithChildren": false,
-            "dating:pets": [{ "dating:species": "cat", "name": "Miso" }],
-            "dating:smoking": "never",
-            "dating:drinking": "socially",
-            "dating:drugs": "never",
-            "dating:spirituality": "agnostic",
-            "dating:interests": ["ceramics", "trail running", "fado music", "cooking", "urban sketching"],
-            "dating:seeking": {
-                "@type": "dating:PartnerPreferences",
-                "dating:gender": "cis-male",
-                "dating:ageRange": { "@type": "QuantitativeValue", "minValue": 32, "maxValue": 45 },
-                "dating:relationshipStatus": "single",
-                "dating:relationshipIntent": ["long-term", "marriage"],
-                "dating:location": "Lisbon, Portugal",
-                "dating:openToLongDistance": false,
-                "dating:qualities": ["kind", "emotionally available", "curious", "settled in his career"],
-                "dating:dealbreakers": ["smoking", "doesn't want kids"]
-            },
-            "dating:contactPoint": [{ "@type": "ContactPoint", "contactType": "email", "email": "maya@maya.example.com" }]
+            "dateModified": "2026-05-14",
+            "age": 34,
+            "genderIdentity": "woman",
+            "sexualOrientation": "straight",
+            "relationshipStatus": "single",
+            "relationshipIntent": ["long-term", "marriage"],
+            "relationshipStructure": ["monogamous"],
+            "hasChildren": false,
+            "wantsChildren": "someday",
+            "pets": [{ "@type": "Pet", "species": "cat", "name": "Miso" }],
+            "smoking": "never",
+            "drinking": "socially",
+            "drugs": "never",
+            "spirituality": "agnostic",
+            "interests": ["ceramics", "trail running", "fado music", "cooking", "urban sketching"],
+            "seeking": {
+                "@type": "PartnerPreferences",
+                "genderIdentity": ["man"],
+                "ageRange": { "@type": "QuantitativeValue", "minValue": 32, "maxValue": 45 },
+                "relationshipStatus": ["single"],
+                "relationshipIntent": ["long-term", "marriage"],
+                "relationshipStructure": ["monogamous"],
+                "openToPartnersWithChildren": false,
+                "location": [
+                    {
+                        "@type": "Place",
+                        "name": "Lisbon, Portugal",
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressLocality": "Lisbon",
+                            "addressCountry": "PT"
+                        },
+                        "geo": { "@type": "GeoCoordinates", "latitude": 38.7223, "longitude": -9.1393 }
+                    }
+                ],
+                "withinDistance": { "@type": "QuantitativeValue", "value": 75, "unitCode": "KMT" },
+                "openToLongDistance": false,
+                "qualities": ["kind", "emotionally available", "curious", "settled in his career"],
+                "dealbreakers": [
+                    {
+                        "@type": "Constraint",
+                        "constrainedProperty": "smoking",
+                        "requires": ["never"],
+                        "unknownSatisfies": true
+                    },
+                    {
+                        "@type": "Constraint",
+                        "constrainedProperty": "wantsChildren",
+                        "requires": ["yes", "someday", "open"]
+                    }
+                ]
+            }
         }
     ]
 }

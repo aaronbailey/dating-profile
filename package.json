@@ -1,0 +1,13 @@
+{
+    "name": "dating-profile-vocabulary",
+    "version": "0.2.0",
+    "description": "An open vocabulary for publishing machine-readable dating profiles on personal websites.",
+    "license": "CC0-1.0",
+    "repository": "github:aaronbailey/dating-profile",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node test/validate.mjs",
+        "update-schema-terms": "node test/update-schemaorg-terms.mjs"
+    }
+}

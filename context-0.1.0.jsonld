@@ -1,0 +1,37 @@
+{
+    "@context": {
+        "@version": 1.1,
+        "dating": "https://w3id.org/dating-profile#",
+        "schema": "https://schema.org/",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+
+        "DatingProfile": "dating:DatingProfile",
+        "PartnerPreferences": "dating:PartnerPreferences",
+
+        "age": { "@id": "dating:age", "@type": "xsd:integer" },
+        "genderIdentity": "dating:genderIdentity",
+        "pronouns": "dating:pronouns",
+        "sexualOrientation": "dating:sexualOrientation",
+        "relationshipStatus": "dating:relationshipStatus",
+        "relationshipIntent": { "@id": "dating:relationshipIntent", "@container": "@set" },
+        "hasChildren": { "@id": "dating:hasChildren", "@type": "xsd:boolean" },
+        "wantsChildren": "dating:wantsChildren",
+        "openToPartnersWithChildren": { "@id": "dating:openToPartnersWithChildren", "@type": "xsd:boolean" },
+        "pets": { "@id": "dating:pets", "@container": "@set" },
+        "species": "dating:species",
+        "smoking": "dating:smoking",
+        "drinking": "dating:drinking",
+        "drugs": "dating:drugs",
+        "spirituality": "dating:spirituality",
+        "interests": { "@id": "dating:interests", "@container": "@set" },
+        "seeking": { "@id": "dating:seeking", "@type": "@id" },
+        "gender": "dating:gender",
+        "ageRange": "dating:ageRange",
+        "location": "dating:location",
+        "openToLongDistance": { "@id": "dating:openToLongDistance", "@type": "xsd:boolean" },
+        "qualities": { "@id": "dating:qualities", "@container": "@set" },
+        "dealbreakers": { "@id": "dating:dealbreakers", "@container": "@set" },
+        "strict": { "@id": "dating:strict", "@type": "xsd:boolean" },
+        "contactPoint": { "@id": "dating:contactPoint", "@container": "@set" }
+    }
+}
