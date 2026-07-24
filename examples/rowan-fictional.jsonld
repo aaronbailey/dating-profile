@@ -1,0 +1,48 @@
+{
+    "@context": ["https://schema.org", { "dating": "https://w3id.org/dating-profile#" }],
+    "@graph": [
+        {
+            "@type": "Person",
+            "@id": "https://rowan.example.org/#person",
+            "name": "Rowan Ellis",
+            "homeLocation": { "@type": "Place", "name": "Portland, Oregon, USA" },
+            "knowsLanguage": ["en"],
+            "image": ["https://rowan.example.org/img/rowan.jpg"]
+        },
+        {
+            "@type": ["ProfilePage", "dating:DatingProfile"],
+            "@id": "https://rowan.example.org/date-me/",
+            "url": "https://rowan.example.org/date-me/",
+            "mainEntity": { "@id": "https://rowan.example.org/#person" },
+            "dateModified": "2026-06",
+            "dating:age": 28,
+            "dating:genderIdentity": "non-binary",
+            "dating:pronouns": "they/them/theirs",
+            "dating:sexualOrientation": "pansexual",
+            "dating:relationshipStatus": "single",
+            "dating:relationshipIntent": ["dating", "non-monogamous"],
+            "dating:hasChildren": false,
+            "dating:wantsChildren": "open",
+            "dating:openToPartnersWithChildren": true,
+            "dating:smoking": "never",
+            "dating:drinking": "rarely",
+            "dating:drugs": "rarely",
+            "dating:spirituality": "secular",
+            "dating:interests": ["zine making", "cycling", "synthesizers", "community gardening", "board games"],
+            "dating:seeking": {
+                "@type": "dating:PartnerPreferences",
+                "dating:gender": ["non-binary", "cis-female", "trans-male", "trans-female", "cis-male"],
+                "dating:ageRange": { "@type": "QuantitativeValue", "minValue": 25, "maxValue": 40, "dating:strict": false },
+                "dating:relationshipIntent": ["dating", "non-monogamous"],
+                "dating:location": "Pacific Northwest",
+                "dating:openToLongDistance": false,
+                "dating:qualities": ["communicative", "playful", "politically engaged", "handy with a bike wrench"],
+                "dating:dealbreakers": ["wants monogamy", "doesn't respect pronouns"]
+            },
+            "dating:contactPoint": [
+                { "@type": "ContactPoint", "contactType": "email", "email": "hi@rowan.example.org" },
+                { "@type": "ContactPoint", "contactType": "fediverse", "url": "https://social.example/@rowan" }
+            ]
+        }
+    ]
+}
